@@ -5,7 +5,8 @@
 import { Quaternion as QuaternionLib } from "quaternion";
 import type { Waypoint } from "./waypoint/Waypoint";
 
-export type Device = "simulation" | "lynx" | "panther" | "none";
+export type Robot = "simulation" | "lynx" | "panther" | "none";
+export type Camera = "zed" | "realsense" | "none";
 
 interface GeoPoint {
   latitude: number;
@@ -22,10 +23,7 @@ interface Quaternion {
 
 interface GeoPoseStamped {
   header: { frame_id: string };
-  pose: {
-    position: GeoPoint;
-    orientation: Quaternion;
-  };
+  pose: { position: GeoPoint; orientation: Quaternion };
 }
 
 interface GeoPath {
